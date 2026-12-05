@@ -1,0 +1,178 @@
+package com.example.voiceup.ui.grievance
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.voiceup.data.model.User
+import com.example.voiceup.data.repository.AhlGrievanceRepository
+import com.example.voiceup.ui.components.VoiceUpPrimaryButton
+import com.example.voiceup.ui.components.VoiceUpTextField
+import com.example.voiceup.ui.components.VoiceUpTopBar
+import com.example.voiceup.ui.theme.Dimensions
+import com.example.voiceup.ui.theme.StatusError
+import com.example.voiceup.ui.theme.VoiceUpPrimary
+import kotlinx.coroutines.launch
+import java.util.UUID
+
+@Composable
+fun RaiseIssueScreen(
+    user: User,
+    onBackClick: () -> Unit,
+    onSubmitSuccess: (issueId: String) -> Unit
+) {
+    var descriptionText by remember { mutableStateOf("") }
+    var selectedPriority by remember { mutableStateOf("Medium") }
+    var showError by remember { mutableStateOf(false) }
+    var isSubmitting by remember { mutableStateOf(false) }
+
+    val currentDraftIdempotencyKey = remember { UUID.randomUUID().toString() }
+
+    val errorMessage by AhlGrievanceRepository.errorMessage.collectAsState()
+    val coroutineScope = rememberCoroutineScope()
+    val priorityOptions = listOf("High", "Medium", "Low")
+
+    Scaffold(
+        topBar = {
+            VoiceUpTopBar(
+                title = "Raise Issue",
+                onBackClick = onBackClick
+            )
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .background(MaterialTheme.colorScheme.background)
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(Dimensions.ScreenMargin)
+        ) {
+            if (!errorMessage.isNullOrEmpty()) {
+                Text(
+                    text = errorMessage!!,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = StatusError,
+                    modifier = Modifier.padding(bottom = Dimensions.SpaceMD)
+                )
+            }
+
+            // 1. Issue Description Field
+            VoiceUpTextField(
+                value = descriptionText,
+                onValueChange = {
+                    descriptionText = it
+                    if (it.isNotBlank()) showError = false
+                },
+                label = "Describe your issue",
+                placeholder = "What is wrong? Type your issue here...",
+                isError = showError,
+                errorMessage = if (showError) "Please describe your issue" else null,
+                singleLine = false,
+                minLines = 5,
+                maxLines = 10
+            )
+
+            Spacer(modifier = Modifier.height(Dimensions.SpaceLG))
+
+            // 2. Priority Selector
+            Text(
+                text = "Priority Level",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Spacer(modifier = Modifier.height(Dimensions.SpaceXS))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Dimensions.SpaceXS)
+            ) {
+                priorityOptions.forEach { priority ->
+                    val isSelected = selectedPriority.equals(priority, ignoreCase = true)
+                    Card(
+                        shape = RoundedCornerShape(Dimensions.ButtonRadius),
+                        border = BorderStroke(
+                            width = if (isSelected) 2.dp else 1.dp,
+                            color = if (isSelected) VoiceUpPrimary else MaterialTheme.colorScheme.outline
+                        ),
+                        colors = CardDefaults.cardColors(
+                            containerColor = if (isSelected) VoiceUpPrimary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surface
+                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .clickable { selectedPriority = priority }
+                    ) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = priority,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = if (isSelected) VoiceUpPrimary else MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(Dimensions.SpaceXL))
+
+            // Submit Button
+            VoiceUpPrimaryButton(
+                text = if (isSubmitting) "Submitting..." else "Submit Issue",
+                enabled = !isSubmitting,
+                onClick = {
+                    if (descriptionText.isBlank()) {
+                        showError = true
+                    } else {
+                        isSubmitting = true
+                        coroutineScope.launch {
+                            val shortTitle = descriptionText.lines().firstOrNull()?.take(40)?.ifEmpty { "New Issue" } ?: "New Issue"
+                            val created = AhlGrievanceRepository.createIssue(
+                                title = shortTitle,
+                                description = descriptionText,
+                                priority = selectedPriority,
+                                idempotencyKey = currentDraftIdempotencyKey
+                            )
+                            isSubmitting = false
+                            if (created != null) {
+                                onSubmitSuccess(created.id)
+                            }
+                        }
+                    }
+                }
+            )
+        }
+    }
+}

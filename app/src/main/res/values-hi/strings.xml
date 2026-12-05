@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">VoiceUp</string>
+    <string name="app_tagline">हर शिकायत का समाधान</string>
+
+    <!-- Sign In -->
+    <string name="sign_in_title">व्हाट्सएप से साइन इन करें</string>
+    <string name="verify_otp_title">ओटीपी सत्यापित करें</string>
+    <string name="mobile_number_label">मोबाइल नंबर</string>
+    <string name="mobile_number_placeholder">10 अंकों का मोबाइल नंबर</string>
+    <string name="send_otp">ओटीपी भेजें</string>
+    <string name="sending_otp">ओटीपी भेजा जा रहा है...</string>
+    <string name="otp_sent_to">ओटीपी +91 %1$s पर भेजा गया</string>
+    <string name="otp_label">6-अंकों का ओटीपी</string>
+    <string name="otp_placeholder">6-अंकों का ओटीपी दर्ज करें</string>
+    <string name="verify_otp">ओटीपी सत्यापित करें</string>
+    <string name="verifying">सत्यापित हो रहा है...</string>
+    <string name="resend_otp">ओटीपी पुनः भेजें</string>
+    <string name="change_number">नंबर बदलें</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">होम</string>
+    <string name="nav_my_issues">मेरी शिकायतें</string>
+    <string name="nav_notifications">सूचनाएं</string>
+    <string name="nav_profile">प्रोफाइल</string>
+    <string name="nav_assigned">आवंटित</string>
+
+    <!-- Home -->
+    <string name="hello_user">नमस्ते, %1$s</string>
+    <string name="raise_issue">शिकायत दर्ज करें</string>
+    <string name="my_issues">मेरी शिकायतें</string>
+    <string name="total_issues">कुल %1$d शिकायतें</string>
+    <string name="recent_activity">हाल की गतिविधि</string>
+    <string name="solution_received">समाधान प्राप्त हुआ!</string>
+    <string name="solution_review_subtext">समीक्षा करने और बंद करने के लिए टैप करें</string>
+
+    <!-- Raise Issue -->
+    <string name="describe_issue_label">अपनी समस्या का विवरण दें</string>
+    <string name="describe_issue_placeholder">क्या समस्या है? यहाँ लिखें...</string>
+    <string name="priority_level">प्राथमिकता का स्तर</string>
+    <string name="priority_high">उच्च (High)</string>
+    <string name="priority_medium">मध्यम (Medium)</string>
+    <string name="priority_low">निम्न (Low)</string>
+    <string name="add_photo_optional">फोटो जोड़ें (वैकल्पिक)</string>
+    <string name="submit_issue">शिकायत जमा करें</string>
+    <string name="submitting">जमा किया जा रहा है...</string>
+    <string name="issue_submitted">शिकायत जमा हो गई</string>
+    <string name="issue_submitted_subtext">आपकी शिकायत अमित गाड़े (एचआर) को भेज दी गई है।</string>
+
+    <!-- My Issues -->
+    <string name="open_issues">लंबित (%1$d)</string>
+    <string name="closed_issues">हल हो चुकी (%1$d)</string>
+    <string name="no_open_issues">कोई लंबित शिकायत नहीं</string>
+    <string name="no_closed_issues">कोई हल की गई शिकायत नहीं</string>
+
+    <!-- Issue Detail -->
+    <string name="original_issue_description">मूल समस्या का विवरण:</string>
+    <string name="linked_task">संबंधित कार्य: %1$s - %2$s</string>
+    <string name="issue_not_solved_feedback">असंतोष प्रतिक्रिया:</string>
+    <string name="yes_solved">हाँ, हल हो गया</string>
+    <string name="not_solved">हल नहीं हुआ</string>
+    <string name="provide_solution">समाधान प्रदान करें</string>
+
+    <!-- Settings / Profile -->
+    <string name="preferences">प्राथमिकताएं</string>
+    <string name="theme_mode">थीम मोड</string>
+    <string name="language">भाषा (Language)</string>
+    <string name="select_language">भाषा चुनें</string>
+    <string name="log_out">लॉग आउट</string>
+</resources>

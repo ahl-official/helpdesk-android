@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">VoiceUp</string>
+    <string name="app_tagline">દરેક સમસ્યાનું નિવારણ</string>
+
+    <!-- Sign In -->
+    <string name="sign_in_title">વોટ્સએપ વડે સાઇન ઇન કરો</string>
+    <string name="verify_otp_title">ઓટીપી ચકાસો</string>
+    <string name="mobile_number_label">મોબાઇલ નંબર</string>
+    <string name="mobile_number_placeholder">10 અંકનો મોબાઇલ નંબર</string>
+    <string name="send_otp">ઓટીપી મોકલો</string>
+    <string name="sending_otp">ઓટીપી મોકલાઇ રહ્યો છે...</string>
+    <string name="otp_sent_to">ઓટીપી +91 %1$s પર મોકલવામાં આવ્યો છે</string>
+    <string name="otp_label">6-અંકનો ઓટીપી</string>
+    <string name="otp_placeholder">6-અંકનો ઓટીપી દાખલ કરો</string>
+    <string name="verify_otp">ઓટીપી ચકાસો</string>
+    <string name="verifying">ચકાસી રહ્યું છે...</string>
+    <string name="resend_otp">ઓટીપી ફરી મોકલો</string>
+    <string name="change_number">નંબર બદલો</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">હોમ</string>
+    <string name="nav_my_issues">મારી સમસ્યાઓ</string>
+    <string name="nav_notifications">સૂચનાઓ</string>
+    <string name="nav_profile">પ્રોફાઇલ</string>
+    <string name="nav_assigned">સોંપાયેલ</string>
+
+    <!-- Home -->
+    <string name="hello_user">નમસ્તે, %1$s</string>
+    <string name="raise_issue">સમસ્યા નોંધાવો</string>
+    <string name="my_issues">મારી સમસ્યાઓ</string>
+    <string name="total_issues">કુલ %1$d સમસ્યાઓ</string>
+    <string name="recent_activity">તાજેતરની પ્રવૃત્તિ</string>
+    <string name="solution_received">ઉકેલ મળ્યો!</string>
+    <string name="solution_review_subtext">સમીક્ષા કરવા માટે અહીં ટેપ કરો</string>
+
+    <!-- Raise Issue -->
+    <string name="describe_issue_label">તમારી સમસ્યાનું વર્ણન કરો</string>
+    <string name="describe_issue_placeholder">શું સમસ્યા છે? અહીં લખો...</string>
+    <string name="priority_level">પ્રાથમિકતા</string>
+    <string name="priority_high">ઉચ્ચ (High)</string>
+    <string name="priority_medium">મધ્યમ (Medium)</string>
+    <string name="priority_low">નિમ્ન (Low)</string>
+    <string name="add_photo_optional">ફોટો ઉમેરો (વૈકલ્પિક)</string>
+    <string name="submit_issue">સબમિટ કરો</string>
+    <string name="submitting">મોકલાઇ રહ્યું છે...</string>
+    <string name="issue_submitted">સમસ્યા સબમિટ થઈ ગઈ</string>
+    <string name="issue_submitted_subtext">તમારી સમસ્યા અમિત ગાડે (એચઆર) ને મોકલી દેવામાં આવી છે.</string>
+
+    <!-- My Issues -->
+    <string name="open_issues">બાકી (%1$d)</string>
+    <string name="closed_issues">ઉકેલાયેલ (%1$d)</string>
+    <string name="no_open_issues">કોઈ બાકી સમસ્યા નથી</string>
+    <string name="no_closed_issues">કોઈ ઉકેલાયેલ સમસ્યા નથી</string>
+
+    <!-- Issue Detail -->
+    <string name="original_issue_description">મૂળ સમસ્યા:</string>
+    <string name="linked_task">સંકળાયેલ કાર્ય: %1$s - %2$s</string>
+    <string name="issue_not_solved_feedback">અસંતોષ પ્રતિસાદ:</string>
+    <string name="yes_solved">હા, ઉકેલાઇ ગયું</string>
+    <string name="not_solved">ઉકેલાયું નથી</string>
+    <string name="provide_solution">ઉકેલ આપો</string>
+
+    <!-- Settings / Profile -->
+    <string name="preferences">પસંદગીઓ</string>
+    <string name="theme_mode">થીમ મોડ</string>
+    <string name="language">ભાષા (Language)</string>
+    <string name="select_language">ભાષા પસંદ કરો</string>
+    <string name="log_out">લૉગ આઉટ</string>
+</resources>

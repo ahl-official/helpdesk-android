@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="ahl_cookie_prefs.xml" />
+        <exclude domain="sharedpref" path="ahl_user_prefs.xml" />
+        <exclude domain="sharedpref" path="voiceup_lang_prefs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="ahl_cookie_prefs.xml" />
+        <exclude domain="sharedpref" path="ahl_user_prefs.xml" />
+    </device-transfer>
+</data-extraction-rules>

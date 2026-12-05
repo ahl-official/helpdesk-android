@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">VoiceUp</string>
+    <string name="app_tagline">Every concern matters</string>
+
+    <!-- Sign In -->
+    <string name="sign_in_title">Sign In with WhatsApp</string>
+    <string name="verify_otp_title">Verify OTP</string>
+    <string name="mobile_number_label">Mobile Number</string>
+    <string name="mobile_number_placeholder">10-digit mobile number</string>
+    <string name="send_otp">Send OTP</string>
+    <string name="sending_otp">Sending OTP...</string>
+    <string name="otp_sent_to">OTP sent to +91 %1$s</string>
+    <string name="otp_label">6-Digit OTP</string>
+    <string name="otp_placeholder">Enter 6-digit OTP</string>
+    <string name="verify_otp">Verify OTP</string>
+    <string name="verifying">Verifying...</string>
+    <string name="resend_otp">Resend OTP</string>
+    <string name="change_number">Change Number</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_my_issues">My Issues</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_assigned">Assigned</string>
+
+    <!-- Home -->
+    <string name="hello_user">Hello, %1$s</string>
+    <string name="raise_issue">Raise Issue</string>
+    <string name="my_issues">My Issues</string>
+    <string name="total_issues">%1$d total issues</string>
+    <string name="recent_activity">Recent Activity</string>
+    <string name="solution_received">Solution Received!</string>
+    <string name="solution_review_subtext">Tap to review and solve your issue</string>
+
+    <!-- Raise Issue -->
+    <string name="describe_issue_label">Describe your issue</string>
+    <string name="describe_issue_placeholder">What is wrong? Type your issue here...</string>
+    <string name="priority_level">Priority Level</string>
+    <string name="priority_high">High</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_low">Low</string>
+    <string name="add_photo_optional">Add Photo (Optional)</string>
+    <string name="submit_issue">Submit Issue</string>
+    <string name="submitting">Submitting...</string>
+    <string name="issue_submitted">Issue Submitted</string>
+    <string name="issue_submitted_subtext">Your issue has been submitted to Amit Gade (HR).</string>
+
+    <!-- My Issues -->
+    <string name="open_issues">Open (%1$d)</string>
+    <string name="closed_issues">Closed (%1$d)</string>
+    <string name="no_open_issues">No Open Issues</string>
+    <string name="no_closed_issues">No Closed Issues</string>
+
+    <!-- Issue Detail -->
+    <string name="original_issue_description">Original Issue Description:</string>
+    <string name="linked_task">Linked Task: %1$s - %2$s</string>
+    <string name="issue_not_solved_feedback">Issue Not Solved Feedback:</string>
+    <string name="yes_solved">Yes, Solved</string>
+    <string name="not_solved">Not Solved</string>
+    <string name="provide_solution">Provide Solution</string>
+
+    <!-- Settings / Profile -->
+    <string name="preferences">Preferences</string>
+    <string name="theme_mode">Theme Mode</string>
+    <string name="language">Language</string>
+    <string name="select_language">Select Language</string>
+    <string name="log_out">Log Out</string>
+</resources>
