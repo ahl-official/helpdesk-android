@@ -53,4 +53,13 @@ interface AhlApiService {
 
     @POST("/api/voiceup/issues/{id}/accept")
     suspend fun acceptSolution(@Path("id") id: String, @Body request: AcceptRequest): Response<AhlIssueWrapperResponse>
+
+    @retrofit2.http.DELETE("/api/voiceup/issues/{id}")
+    suspend fun deleteIssue(@Path("id") id: String): Response<Unit>
+
+    @POST("/api/voiceup/device-tokens")
+    suspend fun registerDeviceToken(@Body request: DeviceTokenRequest): Response<Unit>
+
+    @retrofit2.http.HTTP(method = "DELETE", path = "/api/voiceup/device-tokens", hasBody = true)
+    suspend fun unregisterDeviceToken(@Body request: DeviceTokenRequest): Response<Unit>
 }

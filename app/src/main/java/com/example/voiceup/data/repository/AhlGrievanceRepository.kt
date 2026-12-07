@@ -146,6 +146,22 @@ object AhlGrievanceRepository {
         return false
     }
 
+    suspend fun deleteIssue(issueId: String): Boolean {
+        _errorMessage.value = null
+        try {
+            val response = NetworkClient.getService().deleteIssue(issueId)
+            if (response.isSuccessful) {
+                _issuesFlow.value = _issuesFlow.value.filterNot { it.id == issueId }
+                return true
+            } else {
+                handleHttpError(response.code())
+            }
+        } catch (e: Exception) {
+            _errorMessage.value = e.localizedMessage ?: "Network Error"
+        }
+        return false
+    }
+
     suspend fun sendSolution(issueId: String, solutionText: String): Boolean {
         _errorMessage.value = null
         try {
@@ -221,16 +237,18 @@ object AhlGrievanceRepository {
             "assigned" -> GrievanceStatusType.IN_PROGRESS
             "solution_proposed", "proposed" -> GrievanceStatusType.SOLUTION_RECEIVED
             "rejected" -> GrievanceStatusType.NOT_SOLVED
-            "accepted", "closed" -> GrievanceStatusType.CLOSED
+            "accepted", "resolved", "closed" -> GrievanceStatusType.CLOSED
             else -> GrievanceStatusType.NEW
         }
 
         val priorityEnum = when (raw.priority?.lowercase()?.trim()) {
+            "very high", "very_high" -> GrievancePriority.VERY_HIGH
             "high" -> GrievancePriority.HIGH
             "medium" -> GrievancePriority.MEDIUM
             "low" -> GrievancePriority.LOW
             else -> GrievancePriority.MEDIUM
         }
+        val slaHours = raw.slaHours ?: priorityEnum.slaHours
 
         val resolverUid = raw.assignedHrUid?.ifEmpty { null }
         val resolverName = raw.assignedHrName?.ifEmpty { null }
@@ -293,6 +311,12 @@ object AhlGrievanceRepository {
             title = raw.title,
             description = raw.description,
             priority = priorityEnum,
+            slaHours = slaHours,
+            resolutionDeadline = raw.resolutionDeadline,
+            effectiveDeadline = raw.effectiveDeadline ?: raw.resolutionDeadline,
+            slaRemainingSeconds = raw.slaRemainingSeconds,
+            slaPausedSeconds = raw.slaPausedSeconds ?: 0L,
+            slaTimerState = raw.slaTimerState ?: "running",
             linkedTask = mappedTask,
             primaryResolverId = resolverUid,
             primaryResolverName = resolverName,

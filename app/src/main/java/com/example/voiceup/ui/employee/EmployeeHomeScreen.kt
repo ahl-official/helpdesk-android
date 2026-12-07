@@ -264,7 +264,10 @@ fun EmployeeHomeScreen(
                         title = grievance.title,
                         dateText = grievance.createdAtText,
                         status = grievance.status,
-                        priorityText = grievance.priority.label,
+                        priorityText = "${grievance.priority.label} (${grievance.slaHours}h)",
+                        resolutionDeadline = grievance.effectiveDeadline ?: grievance.resolutionDeadline,
+                        slaTimerState = grievance.slaTimerState,
+                        slaRemainingSeconds = grievance.slaRemainingSeconds,
                         onClick = { onIssueClick(grievance.id) },
                         modifier = Modifier.padding(vertical = Dimensions.SpaceXXS)
                     )

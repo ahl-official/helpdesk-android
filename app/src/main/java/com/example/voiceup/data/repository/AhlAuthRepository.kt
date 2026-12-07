@@ -25,9 +25,13 @@ object AhlAuthRepository {
     val authError: StateFlow<String?> = _authError.asStateFlow()
 
     private var prefs: SharedPreferences? = null
+    private var appContext: Context? = null
     private val gson = Gson()
 
     fun initPrefs(context: Context) {
+        if (appContext == null) {
+            appContext = context.applicationContext
+        }
         if (prefs == null) {
             prefs = context.applicationContext.getSharedPreferences("ahl_user_prefs", Context.MODE_PRIVATE)
             val cachedUser = loadUserFromPrefs()
@@ -86,6 +90,7 @@ object AhlAuthRepository {
                     val user = mapProfileToUser(profile)
                     saveUserToPrefs(user)
                     _currentUser.value = user
+                    appContext?.let { com.example.voiceup.notifications.VoiceUpNotificationHelper.registerCurrentFcmToken(it) }
                     return true
                 }
             } else {
@@ -111,6 +116,7 @@ object AhlAuthRepository {
                         val user = mapProfileToUser(profile)
                         saveUserToPrefs(user)
                         _currentUser.value = user
+                        appContext?.let { com.example.voiceup.notifications.VoiceUpNotificationHelper.registerCurrentFcmToken(it) }
                         return true
                     }
                 } else if (response.code() == 401 || response.code() == 403) {
@@ -136,18 +142,24 @@ object AhlAuthRepository {
     }
 
     fun logout() {
+        val ctx = appContext
         CoroutineScope(Dispatchers.IO).launch {
             try {
+                if (ctx != null) {
+                    com.example.voiceup.notifications.VoiceUpNotificationHelper.unregisterCurrentTokenSync(ctx)
+                }
                 NetworkClient.getService().logout()
             } catch (_: Exception) {}
+            clearLocalSession()
         }
-        clearLocalSession()
     }
 
     private fun mapProfileToUser(profile: AhlUserProfile): User {
-        val isResolver =
-            profile.uid == "user-amit" ||
+        val isAdmin =
+            profile.isVoiceupAdmin == true ||
                     profile.role.equals("admin", ignoreCase = true)
+        val isResolver =
+            isAdmin || profile.uid == "user-amit"
         return User(
             id = profile.uid,
             employeeId = profile.uid,

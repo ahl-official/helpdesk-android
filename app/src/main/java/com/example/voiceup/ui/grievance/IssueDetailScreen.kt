@@ -60,6 +60,9 @@ import com.example.voiceup.ui.components.VoiceUpDestructiveButton
 import com.example.voiceup.ui.components.VoiceUpPrimaryButton
 import com.example.voiceup.ui.components.VoiceUpTopBar
 import com.example.voiceup.ui.theme.Dimensions
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 private fun formatReadableDate(rawDate: String?): String {
@@ -97,6 +100,9 @@ fun IssueDetailScreen(
     var messageInput by remember { mutableStateOf("") }
     var showCloseSheet by remember { mutableStateOf(false) }
     var showRejectionSheet by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
+    var isDeleting by remember { mutableStateOf(false) }
+    var nowMillis by remember { mutableStateOf(System.currentTimeMillis()) }
     var showFullIdDetails by remember { mutableStateOf(false) }
     var showPreviousActivity by remember { mutableStateOf(false) }
 
@@ -123,10 +129,29 @@ fun IssueDetailScreen(
     }
 
     val isCreator = issue.creatorId == currentUser.id
-    val isResolver = issue.primaryResolverId == currentUser.id && !isCreator
+    val isResolver = (currentUser.role == com.example.voiceup.data.model.UserRole.RESOLVER || issue.primaryResolverId == currentUser.id) && !isCreator
     val isClosed = issue.status == GrievanceStatusType.CLOSED
     val isRejected = issue.status == GrievanceStatusType.NOT_SOLVED
     val hasProposedSolution = issue.proposedSolution != null && !isClosed
+    val canDelete = isCreator && (issue.status == GrievanceStatusType.NEW || issue.status == GrievanceStatusType.IN_PROGRESS)
+
+    LaunchedEffect(issue.effectiveDeadline, issue.resolutionDeadline, issue.status, issue.slaTimerState) {
+        val isPausedOrDone = isClosed ||
+            issue.status == GrievanceStatusType.SOLUTION_RECEIVED ||
+            issue.slaTimerState == "paused" ||
+            issue.slaTimerState == "resolved"
+        val deadline = issue.effectiveDeadline ?: issue.resolutionDeadline
+        if (!deadline.isNullOrBlank() && !isPausedOrDone) {
+            try {
+                while (isActive) {
+                    nowMillis = System.currentTimeMillis()
+                    delay(1000L)
+                }
+            } catch (_: CancellationException) {
+                // Cleanly handle composition cancellation
+            }
+        }
+    }
 
     val shortIssueRef = "Issue #${issue.id.takeLast(6).uppercase()}"
 
@@ -170,6 +195,14 @@ fun IssueDetailScreen(
                         VoiceUpPrimaryButton(
                             text = "Provide Solution",
                             onClick = { onProvideSolutionClick?.invoke(issue.id) }
+                        )
+                        Spacer(modifier = Modifier.height(Dimensions.SpaceSM))
+                    }
+
+                    if (canDelete) {
+                        VoiceUpDestructiveButton(
+                            text = if (isDeleting) "Deleting..." else "Delete Issue",
+                            onClick = { if (!isDeleting) showDeleteDialog = true }
                         )
                         Spacer(modifier = Modifier.height(Dimensions.SpaceSM))
                     }
@@ -239,10 +272,53 @@ fun IssueDetailScreen(
                             .padding(horizontal = Dimensions.SpaceSM, vertical = 4.dp)
                     ) {
                         Text(
-                            text = "Priority: ${issue.priority.label}",
+                            text = "Priority: ${issue.priority.label} (${issue.slaHours}h SLA)",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary
                         )
+                    }
+
+                    val activeDeadline = issue.effectiveDeadline ?: issue.resolutionDeadline
+                    val slaUi = com.example.voiceup.data.model.SlaFormatter.computeUiState(
+                        effectiveDeadline = activeDeadline,
+                        status = issue.status,
+                        slaTimerState = issue.slaTimerState,
+                        slaRemainingSeconds = issue.slaRemainingSeconds,
+                        nowMillis = nowMillis
+                    )
+                    Box(
+                        modifier = Modifier
+                            .background(
+                                color = if (slaUi.isOverdue) com.example.voiceup.ui.theme.StatusError.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant,
+                                shape = RoundedCornerShape(8.dp)
+                            )
+                            .padding(horizontal = Dimensions.SpaceSM, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = if (slaUi.isResolved) {
+                                "Timer: Resolved"
+                            } else {
+                                "${slaUi.timerStateLabel}: ${slaUi.countdownText}"
+                            },
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (slaUi.isOverdue) com.example.voiceup.ui.theme.StatusError else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (!activeDeadline.isNullOrBlank()) {
+                        Box(
+                            modifier = Modifier
+                                .background(
+                                    color = MaterialTheme.colorScheme.surfaceVariant,
+                                    shape = RoundedCornerShape(8.dp)
+                                )
+                                .padding(horizontal = Dimensions.SpaceSM, vertical = 4.dp)
+                        ) {
+                            Text(
+                                text = "Deadline: ${slaUi.deadlineText}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
 
                     // Assigned HR Pill
@@ -468,10 +544,10 @@ fun IssueDetailScreen(
     if (showCloseSheet) {
         ClosureConfirmationSheet(
             onConfirmClose = {
+                showCloseSheet = false
                 coroutineScope.launch {
                     val success = AhlGrievanceRepository.acceptAndClose(issue.id, "Issue resolved successfully")
                     if (success) {
-                        showCloseSheet = false
                         onBackClick()
                     }
                 }
@@ -492,6 +568,41 @@ fun IssueDetailScreen(
                 }
             },
             onDismiss = { showRejectionSheet = false }
+        )
+    }
+
+    if (showDeleteDialog) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { if (!isDeleting) showDeleteDialog = false },
+            title = { Text("Delete Issue?") },
+            text = { Text("Are you sure you want to delete this open issue? The linked HR task will be cancelled.") },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    enabled = !isDeleting,
+                    onClick = {
+                        isDeleting = true
+                        coroutineScope.launch {
+                            val ok = AhlGrievanceRepository.deleteIssue(issue.id)
+                            if (ok) {
+                                showDeleteDialog = false
+                                onBackClick()
+                            } else {
+                                isDeleting = false
+                            }
+                        }
+                    }
+                ) {
+                    Text("Delete", color = com.example.voiceup.ui.theme.StatusError)
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(
+                    enabled = !isDeleting,
+                    onClick = { showDeleteDialog = false }
+                ) {
+                    Text("Cancel")
+                }
+            }
         )
     }
 }

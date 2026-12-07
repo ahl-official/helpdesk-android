@@ -8,10 +8,11 @@ enum class GrievanceCategory(val label: String) {
     OTHER("Other")
 }
 
-enum class GrievancePriority(val label: String) {
-    HIGH("High"),
-    MEDIUM("Medium"),
-    LOW("Low")
+enum class GrievancePriority(val label: String, val slaHours: Int) {
+    VERY_HIGH("Very High", 2),
+    HIGH("High", 9),
+    MEDIUM("Medium", 24),
+    LOW("Low", 48)
 }
 
 data class GrievanceMessage(
@@ -42,6 +43,12 @@ data class Grievance(
     val title: String,
     val description: String,
     val priority: GrievancePriority = GrievancePriority.MEDIUM,
+    val slaHours: Int = 24,
+    val resolutionDeadline: String? = null,
+    val effectiveDeadline: String? = null,
+    val slaRemainingSeconds: Long? = null,
+    val slaPausedSeconds: Long = 0L,
+    val slaTimerState: String = "running",
     val linkedTask: Task? = null,
     val photoUrl: String? = null,
     val primaryResolverId: String? = null,

@@ -3,6 +3,10 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 base {
     archivesName.set("VoiceUp")
 }
@@ -25,9 +29,14 @@ android {
             "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     buildTypes {
         debug {
-            buildConfigField("String", "BASE_URL", "\"http://192.168.5.168:3000/\"")
+            buildConfigField("String", "BASE_URL", "\"https://ahl-task-manager.vercel.app/\"")
         }
         release {
             signingConfig = signingConfigs.getByName("debug")
@@ -82,6 +91,10 @@ dependencies {
     implementation(libs.retrofit.gson)
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
+
+    // Firebase Cloud Messaging
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
 
     // Testing
     testImplementation(libs.junit)

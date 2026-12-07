@@ -28,7 +28,8 @@ data class AhlUserProfile(
     val designation: String? = null,
     val department: String? = null,
     val role: String? = null,
-    val waNumber: String? = null
+    val waNumber: String? = null,
+    val isVoiceupAdmin: Boolean? = null
 )
 
 data class VerifyOtpData(
@@ -103,11 +104,24 @@ data class AhlTaskResponse(
     val endDate: String? = null
 )
 
+data class DeviceTokenRequest(
+    val token: String,
+    val platform: String = "android"
+)
+
 data class AhlIssueResponse(
     val id: String,
     val title: String,
     val description: String,
     val priority: String? = null,
+    val slaHours: Int? = null,
+    val resolutionDeadline: String? = null,
+    val effectiveDeadline: String? = null,
+    val slaRemainingSeconds: Long? = null,
+    val slaPausedSeconds: Long? = null,
+    val slaTimerState: String? = null,
+    val slaPausedAt: String? = null,
+    val slaResumedAt: String? = null,
     val status: String? = null,
     val reporterUid: String? = null,
     val reporterName: String? = null,

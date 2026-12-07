@@ -30,7 +30,9 @@ import com.example.voiceup.ui.resolver.ResolverHomeScreen
 
 @Composable
 fun VoiceUpNavGraph(
-    navController: NavHostController = rememberNavController()
+    navController: NavHostController = rememberNavController(),
+    pendingIssueId: String? = null,
+    onConsumePendingIssue: () -> Unit = {}
 ) {
     val currentUser by AhlAuthRepository.currentUser.collectAsState()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -39,8 +41,8 @@ fun VoiceUpNavGraph(
     val user = currentUser
     val userRole = user?.role ?: UserRole.EMPLOYEE
 
-    // Reactively navigate based on session authentication state
-    LaunchedEffect(currentUser) {
+    // Reactively navigate based on session authentication state & notification deep link
+    LaunchedEffect(currentUser, pendingIssueId) {
         val activeRoute = navController.currentDestination?.route
         if (currentUser != null) {
             val targetHome = if (currentUser?.role == UserRole.RESOLVER) NavRoutes.RESOLVER_HOME else NavRoutes.EMPLOYEE_HOME
@@ -48,6 +50,12 @@ fun VoiceUpNavGraph(
                 navController.navigate(targetHome) {
                     popUpTo(NavRoutes.SIGN_IN) { inclusive = true }
                 }
+            }
+            if (!pendingIssueId.isNullOrBlank()) {
+                navController.navigate(NavRoutes.createIssueDetailRoute(pendingIssueId)) {
+                    launchSingleTop = true
+                }
+                onConsumePendingIssue()
             }
         } else {
             if (activeRoute != NavRoutes.SIGN_IN && activeRoute != null) {

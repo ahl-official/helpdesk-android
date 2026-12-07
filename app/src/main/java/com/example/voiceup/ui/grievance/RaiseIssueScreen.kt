@@ -57,7 +57,12 @@ fun RaiseIssueScreen(
 
     val errorMessage by AhlGrievanceRepository.errorMessage.collectAsState()
     val coroutineScope = rememberCoroutineScope()
-    val priorityOptions = listOf("High", "Medium", "Low")
+    val priorityOptions = listOf(
+        "Very High" to "2h",
+        "High" to "9h",
+        "Medium" to "24h",
+        "Low" to "48h"
+    )
 
     Scaffold(
         topBar = {
@@ -116,7 +121,7 @@ fun RaiseIssueScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(Dimensions.SpaceXS)
             ) {
-                priorityOptions.forEach { priority ->
+                priorityOptions.forEach { (priority, slaLabel) ->
                     val isSelected = selectedPriority.equals(priority, ignoreCase = true)
                     Card(
                         shape = RoundedCornerShape(Dimensions.ButtonRadius),
@@ -129,21 +134,53 @@ fun RaiseIssueScreen(
                         ),
                         modifier = Modifier
                             .weight(1f)
-                            .height(48.dp)
+                            .height(54.dp)
                             .clickable { selectedPriority = priority }
                     ) {
-                        Box(
+                        Column(
                             modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
                                 text = priority,
-                                style = MaterialTheme.typography.labelMedium,
+                                style = MaterialTheme.typography.labelSmall,
                                 color = if (isSelected) VoiceUpPrimary else MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = slaLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (isSelected) VoiceUpPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
                 }
+            }
+
+            val selectedHours = when (selectedPriority.lowercase()) {
+                "very high" -> "2 hours"
+                "high" -> "9 hours"
+                "medium" -> "24 hours"
+                "low" -> "48 hours"
+                else -> "24 hours"
+            }
+
+            Spacer(modifier = Modifier.height(Dimensions.SpaceSM))
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        color = VoiceUpPrimary.copy(alpha = 0.08f),
+                        shape = RoundedCornerShape(Dimensions.InputRadius)
+                    )
+                    .padding(horizontal = Dimensions.SpaceMD, vertical = Dimensions.SpaceSM)
+            ) {
+                Text(
+                    text = "Selected Priority: $selectedPriority — Resolution SLA: $selectedHours from submission",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = VoiceUpPrimary
+                )
             }
 
             Spacer(modifier = Modifier.height(Dimensions.SpaceXL))
@@ -165,9 +202,10 @@ fun RaiseIssueScreen(
                                 priority = selectedPriority,
                                 idempotencyKey = currentDraftIdempotencyKey
                             )
-                            isSubmitting = false
                             if (created != null) {
                                 onSubmitSuccess(created.id)
+                            } else {
+                                isSubmitting = false
                             }
                         }
                     }
