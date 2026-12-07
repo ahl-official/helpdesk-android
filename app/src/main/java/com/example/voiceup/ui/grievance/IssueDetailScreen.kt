@@ -295,10 +295,10 @@ fun IssueDetailScreen(
                             .padding(horizontal = Dimensions.SpaceSM, vertical = 4.dp)
                     ) {
                         Text(
-                            text = if (slaUi.isResolved) {
-                                "Timer: Resolved"
-                            } else {
-                                "${slaUi.timerStateLabel}: ${slaUi.countdownText}"
+                            text = when {
+                                slaUi.isResolved -> "Timer: Resolved"
+                                slaUi.isPaused || slaUi.isOverdue -> slaUi.countdownText
+                                else -> "${slaUi.timerStateLabel}: ${slaUi.countdownText}"
                             },
                             style = MaterialTheme.typography.labelSmall,
                             color = if (slaUi.isOverdue) com.example.voiceup.ui.theme.StatusError else MaterialTheme.colorScheme.onSurfaceVariant

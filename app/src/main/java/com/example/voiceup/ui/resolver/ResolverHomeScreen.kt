@@ -151,6 +151,29 @@ fun ResolverHomeScreen(
                 )
             }
 
+            Spacer(modifier = Modifier.height(Dimensions.SpaceSM))
+
+            // HR SLA Policy Card
+            Card(
+                shape = RoundedCornerShape(Dimensions.CardRadius),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(Dimensions.SpaceMD)) {
+                    Text(
+                        text = "HR SLA Policy",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = "• Solution proposed: SLA pauses\n• Employee rejects: HR notified, remaining SLA resumes\n• SLA expires: -3 pts per issue (max 20 pts/month)",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
             Spacer(modifier = Modifier.height(Dimensions.SpaceMD))
 
             // Large Raise My Personal Issue Button
