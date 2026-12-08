@@ -161,13 +161,13 @@ fun ResolverHomeScreen(
             ) {
                 Column(modifier = Modifier.padding(Dimensions.SpaceMD)) {
                     Text(
-                        text = "HR SLA Policy",
+                        text = "HR Resolution Time Rule",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "• Solution proposed: SLA pauses\n• Employee rejects: HR notified, remaining SLA resumes\n• SLA expires: -3 pts per issue (max 20 pts/month)",
+                        text = "• Send a solution: timer pauses while employee reviews\n• If rejected: HR is notified and remaining time continues\n• If time runs out: -3 score pts for HR (max -20 pts/month)",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
