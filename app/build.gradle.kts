@@ -8,18 +8,18 @@ if (file("google-services.json").exists()) {
 }
 
 base {
-    archivesName.set("VoiceUp")
+    archivesName.set("HelpDesk")
 }
 
 android {
-    namespace = "com.ahl.voiceup"
+    namespace = "com.ahl.helpdesk"
 
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.ahl.voiceup"
+        applicationId = "com.ahl.helpdesk"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

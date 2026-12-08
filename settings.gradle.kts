@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "VoiceUp"
+rootProject.name = "HelpDesk"
 include(":app")
