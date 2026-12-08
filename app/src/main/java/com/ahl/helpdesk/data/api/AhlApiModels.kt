@@ -29,7 +29,8 @@ data class AhlUserProfile(
     val department: String? = null,
     val role: String? = null,
     val waNumber: String? = null,
-    val isVoiceupAdmin: Boolean? = null
+    val isVoiceupAdmin: Boolean? = null,
+    val isHelpdeskAdmin: Boolean? = null
 )
 
 data class VerifyOtpData(

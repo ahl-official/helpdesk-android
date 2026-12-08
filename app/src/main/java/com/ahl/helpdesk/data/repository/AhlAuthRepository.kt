@@ -164,8 +164,10 @@ object AhlAuthRepository {
 
     private fun mapProfileToUser(profile: AhlUserProfile): User {
         val isAdmin =
-            profile.isVoiceupAdmin == true ||
-                    profile.role.equals("admin", ignoreCase = true)
+            !profile.uid.equals("user-vinitt", ignoreCase = true) &&
+                    (profile.isHelpdeskAdmin == true ||
+                            profile.isVoiceupAdmin == true ||
+                            profile.role.equals("admin", ignoreCase = true))
         val isResolver =
             isAdmin || profile.uid == "user-amit"
         return User(
