@@ -25,4 +25,4 @@ Native Android client for **AHL VoiceUp** — an employee grievance and issue-re
 
 ## Related Repositories
 - **Backend & AHL Task Manager:** `ahl-official/ahl-task-manager`
-- **Web App:** `ahl-official/voiceup-web-app`
+- **Web App:** `ahl-official/helpdesk-web-app`
