@@ -62,7 +62,7 @@ fun ResolverHomeScreen(
     val grievances by AhlGrievanceRepository.grievancesFlow.collectAsState()
     val errorMessage by AhlGrievanceRepository.errorMessage.collectAsState()
 
-    val assignedIssues = grievances.filter { it.primaryResolverId == user.id || it.primaryResolverId.isNullOrEmpty() }
+    val assignedIssues = grievances
     val pendingCount = assignedIssues.count { it.status != GrievanceStatusType.CLOSED }
     val closedCount = grievances.count { it.status == GrievanceStatusType.CLOSED }
 

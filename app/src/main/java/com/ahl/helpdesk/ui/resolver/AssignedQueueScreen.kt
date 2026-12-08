@@ -34,7 +34,7 @@ fun AssignedQueueScreen(
     val grievances by AhlGrievanceRepository.grievancesFlow.collectAsState()
     val errorMessage by AhlGrievanceRepository.errorMessage.collectAsState()
 
-    val assignedIssues = grievances.filter { it.primaryResolverId == user.id || it.primaryResolverId.isNullOrEmpty() }
+    val assignedIssues = grievances
 
     Scaffold(
         topBar = {
