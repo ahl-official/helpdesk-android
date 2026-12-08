@@ -167,7 +167,7 @@ fun ResolverHomeScreen(
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "• Send a solution: timer pauses while employee reviews\n• If rejected: HR is notified and remaining time continues\n• If time runs out: -3 score pts for HR (max -20 pts/month)",
+                        text = "• Send a solution: timer pauses while employee reviews\n• If rejected: HR is notified and timer resets\n• If time runs out: -3 score pts for HR (max -20 pts/month)",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

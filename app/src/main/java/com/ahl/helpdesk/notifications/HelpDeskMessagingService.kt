@@ -32,7 +32,7 @@ class HelpDeskMessagingService : FirebaseMessagingService() {
         val body = message.notification?.body ?: when (type) {
             "helpdesk_issue_created" -> "Tap to view the newly raised issue"
             "helpdesk_solution_proposed" -> "Tap to review the proposed resolution"
-            "helpdesk_issue_rejected" -> "Employee rejected the resolution; SLA timer resumed"
+            "helpdesk_issue_rejected" -> "Employee rejected the resolution; SLA timer reset"
             "helpdesk_issue_accepted" -> "Employee accepted the resolution and closed the issue"
             else -> "Tap to open issue details"
         }
