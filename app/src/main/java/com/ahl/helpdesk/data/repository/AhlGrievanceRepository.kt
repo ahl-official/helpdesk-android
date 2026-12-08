@@ -46,7 +46,7 @@ object AhlGrievanceRepository {
                 handleHttpError(response.code())
             }
         } catch (e: Exception) {
-            _errorMessage.value = e.localizedMessage ?: "Network Error"
+            handleNetworkException(e)
         }
     }
 
@@ -62,7 +62,7 @@ object AhlGrievanceRepository {
                 handleHttpError(response.code())
             }
         } catch (e: Exception) {
-            _errorMessage.value = e.localizedMessage ?: "Network Error"
+            handleNetworkException(e)
         }
     }
 
@@ -93,7 +93,7 @@ object AhlGrievanceRepository {
                 handleHttpError(response.code())
             }
         } catch (e: Exception) {
-            _errorMessage.value = e.localizedMessage ?: "Network Error"
+            handleNetworkException(e)
         }
         return getIssueById(issueId)
     }
@@ -125,7 +125,7 @@ object AhlGrievanceRepository {
             }
             handleHttpError(response.code())
         } catch (e: Exception) {
-            _errorMessage.value = e.localizedMessage ?: "Network Error"
+            handleNetworkException(e)
         }
         return null
     }
@@ -141,7 +141,7 @@ object AhlGrievanceRepository {
                 handleHttpError(response.code())
             }
         } catch (e: Exception) {
-            _errorMessage.value = e.localizedMessage ?: "Network Error"
+            handleNetworkException(e)
         }
         return false
     }
@@ -157,7 +157,7 @@ object AhlGrievanceRepository {
                 handleHttpError(response.code())
             }
         } catch (e: Exception) {
-            _errorMessage.value = e.localizedMessage ?: "Network Error"
+            handleNetworkException(e)
         }
         return false
     }
@@ -173,7 +173,7 @@ object AhlGrievanceRepository {
                 handleHttpError(response.code())
             }
         } catch (e: Exception) {
-            _errorMessage.value = e.localizedMessage ?: "Network Error"
+            handleNetworkException(e)
         }
         return false
     }
@@ -189,7 +189,7 @@ object AhlGrievanceRepository {
                 handleHttpError(response.code())
             }
         } catch (e: Exception) {
-            _errorMessage.value = e.localizedMessage ?: "Network Error"
+            handleNetworkException(e)
         }
         return false
     }
@@ -205,9 +205,17 @@ object AhlGrievanceRepository {
                 handleHttpError(response.code())
             }
         } catch (e: Exception) {
-            _errorMessage.value = e.localizedMessage ?: "Network Error"
+            handleNetworkException(e)
         }
         return false
+    }
+
+    private fun handleNetworkException(e: Exception) {
+        if (e is kotlinx.coroutines.CancellationException) throw e
+        _errorMessage.value = when (e) {
+            is java.net.SocketTimeoutException -> "Request timed out. Please check your connection and try again."
+            else -> e.localizedMessage ?: "Network Error"
+        }
     }
 
     private fun handleHttpError(code: Int) {

@@ -34,6 +34,9 @@ object NetworkClient {
         }
 
         val okHttpClient = OkHttpClient.Builder()
+            .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+            .readTimeout(45, java.util.concurrent.TimeUnit.SECONDS)
+            .writeTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
             .cookieJar(jar)
             .addInterceptor(logging)
             .build()

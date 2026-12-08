@@ -195,16 +195,18 @@ fun RaiseIssueScreen(
                     } else {
                         isSubmitting = true
                         coroutineScope.launch {
-                            val shortTitle = descriptionText.lines().firstOrNull()?.take(40)?.ifEmpty { "New Issue" } ?: "New Issue"
-                            val created = AhlGrievanceRepository.createIssue(
-                                title = shortTitle,
-                                description = descriptionText,
-                                priority = selectedPriority,
-                                idempotencyKey = currentDraftIdempotencyKey
-                            )
-                            if (created != null) {
-                                onSubmitSuccess(created.id)
-                            } else {
+                            try {
+                                val shortTitle = descriptionText.lines().firstOrNull()?.take(40)?.ifEmpty { "New Issue" } ?: "New Issue"
+                                val created = AhlGrievanceRepository.createIssue(
+                                    title = shortTitle,
+                                    description = descriptionText,
+                                    priority = selectedPriority,
+                                    idempotencyKey = currentDraftIdempotencyKey
+                                )
+                                if (created != null) {
+                                    onSubmitSuccess(created.id)
+                                }
+                            } finally {
                                 isSubmitting = false
                             }
                         }

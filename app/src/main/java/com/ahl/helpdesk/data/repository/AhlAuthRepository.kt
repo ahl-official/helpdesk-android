@@ -75,7 +75,11 @@ object AhlAuthRepository {
                 _authError.value = bodyErr ?: extractErrorMessage(response, "Failed to request OTP (${response.code()})")
             }
         } catch (e: Exception) {
-            _authError.value = e.localizedMessage ?: "Network error"
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            _authError.value = when (e) {
+                is java.net.SocketTimeoutException -> "Request timed out. Please check your connection and try again."
+                else -> e.localizedMessage ?: "Network error"
+            }
         }
         return null
     }
@@ -98,7 +102,11 @@ object AhlAuthRepository {
                 _authError.value = bodyErr ?: extractErrorMessage(response, "OTP Verification failed (${response.code()})")
             }
         } catch (e: Exception) {
-            _authError.value = e.localizedMessage ?: "Network error"
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            _authError.value = when (e) {
+                is java.net.SocketTimeoutException -> "Request timed out. Please check your connection and try again."
+                else -> e.localizedMessage ?: "Network error"
+            }
         }
         return false
     }
