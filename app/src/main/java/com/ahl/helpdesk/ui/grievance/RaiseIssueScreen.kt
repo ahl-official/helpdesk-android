@@ -48,8 +48,10 @@ fun RaiseIssueScreen(
     onBackClick: () -> Unit,
     onSubmitSuccess: (issueId: String) -> Unit
 ) {
+    var titleText by remember { mutableStateOf("") }
     var descriptionText by remember { mutableStateOf("") }
     var selectedPriority by remember { mutableStateOf("Medium") }
+    var showTitleError by remember { mutableStateOf(false) }
     var showError by remember { mutableStateOf(false) }
     var isSubmitting by remember { mutableStateOf(false) }
 
@@ -90,17 +92,33 @@ fun RaiseIssueScreen(
                 )
             }
 
-            // 1. Issue Description Field
+            // 1. Issue Title Field
+            HelpDeskTextField(
+                value = titleText,
+                onValueChange = {
+                    titleText = it
+                    if (it.trim().length >= 3) showTitleError = false
+                },
+                label = "Issue Title",
+                placeholder = "Short summary of your issue...",
+                isError = showTitleError,
+                errorMessage = if (showTitleError) "Please enter an issue title (min 3 characters)" else null,
+                singleLine = true
+            )
+
+            Spacer(modifier = Modifier.height(Dimensions.SpaceMD))
+
+            // 2. Issue Description Field
             HelpDeskTextField(
                 value = descriptionText,
                 onValueChange = {
                     descriptionText = it
-                    if (it.isNotBlank()) showError = false
+                    if (it.trim().length >= 3) showError = false
                 },
                 label = "Describe your issue",
                 placeholder = "What is wrong? Type your issue here...",
                 isError = showError,
-                errorMessage = if (showError) "Please describe your issue" else null,
+                errorMessage = if (showError) "Please describe your issue (min 3 characters)" else null,
                 singleLine = false,
                 minLines = 5,
                 maxLines = 10
@@ -190,16 +208,18 @@ fun RaiseIssueScreen(
                 text = if (isSubmitting) "Submitting..." else "Submit Issue",
                 enabled = !isSubmitting,
                 onClick = {
-                    if (descriptionText.isBlank()) {
-                        showError = true
+                    val cleanTitle = titleText.trim()
+                    val cleanDesc = descriptionText.trim()
+                    if (cleanTitle.length < 3 || cleanDesc.length < 3) {
+                        showTitleError = cleanTitle.length < 3
+                        showError = cleanDesc.length < 3
                     } else {
                         isSubmitting = true
                         coroutineScope.launch {
                             try {
-                                val shortTitle = descriptionText.lines().firstOrNull()?.take(40)?.ifEmpty { "New Issue" } ?: "New Issue"
                                 val created = AhlGrievanceRepository.createIssue(
-                                    title = shortTitle,
-                                    description = descriptionText,
+                                    title = cleanTitle,
+                                    description = cleanDesc,
                                     priority = selectedPriority,
                                     idempotencyKey = currentDraftIdempotencyKey
                                 )

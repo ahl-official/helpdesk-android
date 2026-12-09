@@ -527,7 +527,17 @@ fun IssueDetailScreen(
                 }
             }
 
-            // Conversation & Timeline Thread with formatted dates
+            // Resolution History (matching Web app chronological cards)
+            if (issue.messages.isNotEmpty()) {
+                item {
+                    Text(
+                        text = "Resolution History",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = Dimensions.SpaceXS, bottom = Dimensions.SpaceXXS)
+                    )
+                }
+            }
             items(issue.messages, key = { it.id }) { msg ->
                 ConversationBubble(
                     senderName = msg.senderName,

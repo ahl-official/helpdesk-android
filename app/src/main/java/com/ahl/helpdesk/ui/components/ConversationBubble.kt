@@ -43,78 +43,39 @@ fun ConversationBubble(
         "HR Resolver"
     } else senderName
 
-    val isSystemEvent = senderRoleText.uppercase().trim() in listOf(
-        "AUTO_ASSIGNED", "ASSIGNED", "SOLUTION_PROPOSED", "PROPOSED", "REJECTED", "ACCEPTED", "CREATED"
-    )
-
-    if (isSystemEvent) {
-        // Render system timeline event pill centered
-        Box(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(vertical = Dimensions.SpaceXXS),
-            contentAlignment = Alignment.Center
-        ) {
-            Box(
-                modifier = Modifier
-                    .background(
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                        shape = RoundedCornerShape(16.dp)
-                    )
-                    .padding(horizontal = Dimensions.SpaceMD, vertical = Dimensions.SpaceXXS)
-            ) {
-                Text(
-                    text = "$friendlyRoleText • $timestampText",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    } else {
-        // Render standard chat message bubble
-        Column(
-            modifier = modifier.fillMaxWidth(),
-            horizontalAlignment = if (isFromMe) Alignment.End else Alignment.Start
-        ) {
+    androidx.compose.material3.Card(
+        shape = RoundedCornerShape(Dimensions.CardRadius),
+        colors = androidx.compose.material3.CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+        ),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = Dimensions.SpaceXXS)
+    ) {
+        Column(modifier = Modifier.padding(horizontal = Dimensions.SpaceMD, vertical = Dimensions.SpaceSM)) {
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(bottom = Dimensions.SpaceXXS)
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "$friendlySenderName ($friendlyRoleText)",
+                    text = "$friendlyRoleText · $friendlySenderName",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f)
                 )
-                Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = " • $timestampText",
+                    text = timestampText,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-
-            Box(
-                modifier = Modifier
-                    .widthIn(max = 280.dp)
-                    .background(
-                        color = if (isFromMe) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
-                        shape = RoundedCornerShape(
-                            topStart = 12.dp,
-                            topEnd = 12.dp,
-                            bottomStart = if (isFromMe) 12.dp else 4.dp,
-                            bottomEnd = if (isFromMe) 4.dp else 12.dp
-                        )
-                    )
-                    .then(
-                        if (!isFromMe) Modifier.border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
-                        else Modifier
-                    )
-                    .padding(Dimensions.SpaceSM)
-            ) {
+            if (message.isNotBlank()) {
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = message,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = if (isFromMe) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
