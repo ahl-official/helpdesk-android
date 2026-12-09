@@ -28,6 +28,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
             <intent-filter>
+                <action android:name="OPEN_HELPDESK_ISSUE" />
                 <action android:name="OPEN_VOICEUP_ISSUE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>

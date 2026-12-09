@@ -16,3 +16,6 @@ local.properties
 
 /app/release/
 /voiceup_crash.txt
+*.jks
+*.keystore
+keystore.properties

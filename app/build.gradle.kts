@@ -34,12 +34,31 @@ android {
         abortOnError = false
     }
 
+    signingConfigs {
+        create("release") {
+            val storeFilePath = project.findProperty("KEYSTORE_FILE") as String? ?: System.getenv("KEYSTORE_FILE")
+            val storePasswordProp = project.findProperty("KEYSTORE_PASSWORD") as String? ?: System.getenv("KEYSTORE_PASSWORD")
+            val keyAliasProp = project.findProperty("KEY_ALIAS") as String? ?: System.getenv("KEY_ALIAS")
+            val keyPasswordProp = project.findProperty("KEY_PASSWORD") as String? ?: System.getenv("KEY_PASSWORD")
+
+            if (storeFilePath != null && file(storeFilePath).exists()) {
+                storeFile = file(storeFilePath)
+                storePassword = storePasswordProp
+                keyAlias = keyAliasProp
+                keyPassword = keyPasswordProp
+            } else {
+                // Fallback to debug configuration if release keystore parameters are missing
+                initWith(getByName("debug"))
+            }
+        }
+    }
+
     buildTypes {
         debug {
             buildConfigField("String", "BASE_URL", "\"https://ahl-task-manager.vercel.app/\"")
         }
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
             buildConfigField("String", "BASE_URL", "\"https://ahl-task-manager.vercel.app/\"")
             isMinifyEnabled = false
             isShrinkResources = false
