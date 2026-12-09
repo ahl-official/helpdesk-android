@@ -69,7 +69,8 @@ private fun formatReadableDate(rawDate: String?): String {
     if (rawDate.isNullOrEmpty()) return "Today"
     return try {
         val parsed = java.time.ZonedDateTime.parse(rawDate)
-        val formatter = java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy · h:mm a")
+            .withZoneSameInstant(java.time.ZoneId.systemDefault())
+        val formatter = java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy · h:mm a", java.util.Locale.US)
         parsed.format(formatter)
     } catch (_: Exception) {
         try {

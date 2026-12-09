@@ -17,7 +17,7 @@ data class SlaUiState(
 
 object SlaFormatter {
     private val localFormatter: DateTimeFormatter =
-        DateTimeFormatter.ofPattern("MMM d, HH:mm").withZone(ZoneId.systemDefault())
+        DateTimeFormatter.ofPattern("MMM d, h:mm a", Locale.US).withZone(ZoneId.systemDefault())
 
     fun formatDeadline(isoDeadline: String?): String {
         if (isoDeadline.isNullOrBlank()) return "Not set"
