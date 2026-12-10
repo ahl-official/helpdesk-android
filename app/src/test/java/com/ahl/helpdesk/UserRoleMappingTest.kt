@@ -8,37 +8,38 @@ import org.junit.Test
 class UserRoleMappingTest {
 
     private fun mapProfileToUserRole(profile: AhlUserProfile): UserRole {
+        val helpdeskAdminUids = setOf("user-vinitt", "user-tejal", "user-javed")
         val isAdmin =
-            !profile.uid.equals("user-vinitt", ignoreCase = true) &&
-                    (profile.isHelpdeskAdmin == true ||
-                            profile.isVoiceupAdmin == true ||
-                            profile.role.equals("admin", ignoreCase = true))
+            profile.isHelpdeskAdmin == true ||
+                    profile.uid.lowercase() in helpdeskAdminUids
         val isResolver =
             isAdmin || profile.uid == "user-amit"
         return if (isResolver) UserRole.RESOLVER else UserRole.EMPLOYEE
     }
 
     @Test
-    fun nonVinittAdminResolvesToResolver() {
-        val adminProfile = AhlUserProfile(
-            uid = "user-admin-1",
-            name = "Test Admin",
-            role = "admin",
-            isHelpdeskAdmin = true
-        )
-        assertEquals(UserRole.RESOLVER, mapProfileToUserRole(adminProfile))
+    fun allowlistedHelpdeskAdminsResolveToResolver() {
+        for (uid in listOf("user-vinitt", "user-tejal", "user-javed")) {
+            val profile = AhlUserProfile(
+                uid = uid,
+                name = uid,
+                role = if (uid == "user-javed") "member" else "admin"
+            )
+            assertEquals(UserRole.RESOLVER, mapProfileToUserRole(profile))
+        }
     }
 
     @Test
-    fun userVinittAlwaysResolvesToEmployeeEvenIfAdmin() {
-        val vinittProfile = AhlUserProfile(
-            uid = "user-vinitt",
-            name = "Vinitt",
-            role = "admin",
-            isHelpdeskAdmin = true,
-            isVoiceupAdmin = true
-        )
-        assertEquals(UserRole.EMPLOYEE, mapProfileToUserRole(vinittProfile))
+    fun roshaniAndYusraResolveToEmployeeEvenIfAdmin() {
+        for (uid in listOf("user-roshani", "user-yusra")) {
+            val profile = AhlUserProfile(
+                uid = uid,
+                name = uid,
+                role = "admin",
+                isHelpdeskAdmin = false
+            )
+            assertEquals(UserRole.EMPLOYEE, mapProfileToUserRole(profile))
+        }
     }
 
     @Test
