@@ -163,7 +163,7 @@ object AhlAuthRepository {
     }
 
     private fun mapProfileToUser(profile: AhlUserProfile): User {
-        val helpdeskAdminUids = setOf("user-vinitt", "user-tejal", "user-javed")
+        val helpdeskAdminUids = setOf("user-vinitt", "user-tejal", "user-javed", "user-rishi-vartak")
         val isAdmin =
             profile.isHelpdeskAdmin == true ||
                     profile.uid.lowercase() in helpdeskAdminUids

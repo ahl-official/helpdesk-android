@@ -8,7 +8,7 @@ import org.junit.Test
 class UserRoleMappingTest {
 
     private fun mapProfileToUserRole(profile: AhlUserProfile): UserRole {
-        val helpdeskAdminUids = setOf("user-vinitt", "user-tejal", "user-javed")
+        val helpdeskAdminUids = setOf("user-vinitt", "user-tejal", "user-javed", "user-rishi-vartak")
         val isAdmin =
             profile.isHelpdeskAdmin == true ||
                     profile.uid.lowercase() in helpdeskAdminUids
@@ -19,7 +19,7 @@ class UserRoleMappingTest {
 
     @Test
     fun allowlistedHelpdeskAdminsResolveToResolver() {
-        for (uid in listOf("user-vinitt", "user-tejal", "user-javed")) {
+        for (uid in listOf("user-vinitt", "user-tejal", "user-javed", "user-rishi-vartak")) {
             val profile = AhlUserProfile(
                 uid = uid,
                 name = uid,
